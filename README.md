@@ -126,4 +126,4 @@ Kalau skill ini berguna, beri bintang ke kedua repo sumbernya.
 
 ## Lisensi
 
-MIT, mengikuti kedua proyek sumber. Teks lisensi aslinya ada di [lisensi/LICENSE-bahasa-skills](lisensi/LICENSE-bahasa-skills) dan [lisensi/LICENSE-humanizer-indonesia](lisensi/LICENSE-humanizer-indonesia).
+MIT, lihat [LICENSE](LICENSE). Teks lisensi asli kedua proyek sumber ada di [lisensi/LICENSE-bahasa-skills](lisensi/LICENSE-bahasa-skills) dan [lisensi/LICENSE-humanizer-indonesia](lisensi/LICENSE-humanizer-indonesia).
