@@ -1,13 +1,15 @@
 ---
 name: naturalnihbro
-description: "naturalnihbro: skill untuk SETIAP tugas menulis, menyunting, memeriksa, atau menerjemahkan teks berbahasa Indonesia supaya terbaca natural dan ditulis manusia: caption, iklan, email, copy situs, microcopy, artikel SEO, laporan, skripsi, jurnal, diktat, modul, dokumentasi, pesan. Juga untuk /naturalnihbro, /humanizer-id, 'humanize', 'biar natural', 'biar nggak kayak AI', 'rapikan bahasa', 'biar tidak kaku', 'masih terasa terjemahan', 'sesuaikan gaya tulisan saya', 'cek tulisan ini', dan audit hasil suntingan Gemini/ChatGPT. Berisi aturan anti AI-slop per kategori, alur humanisasi delapan langkah, uji kalke, preset suara, dan dua skrip pemeriksa. Pakai meski nama skill tidak disebut. (Router for ALL Indonesian-language writing and humanizing tasks.)"
+description: "Use for EVERY task that writes, edits, reviews, or translates Indonesian-language (bahasa Indonesia) text so it reads natural and human-written: captions, ads, emails, website copy, microcopy, SEO articles, reports, theses, journal papers, course modules, documentation, messages. Also triggers on /naturalnihbro, /humanizer-id, 'humanize', 'biar natural', 'biar nggak kayak AI', 'rapikan bahasa', 'biar tidak kaku', 'masih terasa terjemahan', 'sesuaikan gaya tulisan saya', 'cek tulisan ini', and audits of text already edited by Gemini/ChatGPT or another model. Bundles anti AI-slop rules per category (marketing, web/UX, SEO, academic), an 8-step humanizing workflow, calque checks, author voice presets, and two Python checkers. Apply it even when the skill is not named; detecting Indonesian output is enough."
 ---
 
 # naturalnihbro
 
 **Versi 1.0.0, 14 Desember 2026.** Tulisan bahasa Indonesia yang terbaca natural: tepat kaidah, pas ragamnya, bebas pola khas AI, dan tetap bersuara penulisnya.
 
-Perintah cepat: `/naturalnihbro <teks atau berkas>` memilih jalur otomatis. Tambahkan kata kunci untuk memaksa jalur: `tulis` (A), `cek` (B), `humanize` (C), `audit` (D), dan register `akademik`, `ajar`, atau `semiformal` bila perlu.
+Skill ini berformat Agent Skills (`SKILL.md`) dan tidak terikat pada satu agen: berlaku sama di Claude, Codex, Gemini, Cursor, Copilot, atau agen lain yang memuatnya. Bila agen tidak bisa menjalankan perintah shell, lewati skrip dan lakukan pemindaian manual yang disebut di tiap skill. Sebutan "Claude" atau "Claude Code" di dalam `skills/humanizer-indonesia/` berasal dari catatan pengukuran sumber aslinya dan tidak membatasi agen yang memakai skill ini.
+
+Perintah cepat: `/naturalnihbro <teks atau berkas>` (atau cukup sebut "naturalnihbro" bila agen tidak mendukung perintah garis miring) memilih jalur otomatis. Tambahkan kata kunci untuk memaksa jalur: `tulis` (A), `cek` (B), `humanize` (C), `audit` (D), dan register `akademik`, `ajar`, atau `semiformal` bila perlu.
 
 Skill ini dibangun di atas dua proyek sumber terbuka berlisensi MIT:
 

@@ -1,52 +1,89 @@
 # naturalnihbro
 
-Skill Claude untuk menulis dan menyunting teks bahasa Indonesia supaya terbaca natural. Kaidahnya benar, ragamnya pas dengan medium, pola khas keluaran AI dibuang, dan suara penulisnya tetap terdengar.
+**Make Indonesian text read like a person wrote it.**
 
-Versi **1.0.0** (14 Desember 2026).
+naturalnihbro is an agent skill for writing, editing, and reviewing text in bahasa Indonesia. It follows the standard spelling and grammar rules (KBBI, EYD V), matches the register to where the text will appear, strips the patterns that give away machine-written prose, and keeps the author's own voice.
 
-## Isinya apa
+It uses the open [Agent Skills](https://agentskills.io) format (`SKILL.md`). It is not tied to Claude: the same folder works in any AI agent that loads skills or follows instructions from a file, including Claude Code, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot, and OpenCode.
 
-naturalnihbro menyatukan dua skill bahasa Indonesia yang saling melengkapi:
+Version **1.0.0** (December 14, 2026). The skill's rules are written in Indonesian, since that is the language it edits.
 
-- **bahasa-skills** kuat di sisi *menulis*: aturan anti AI-slop, kata baku, EYD V, lima tingkat ragam, dan aturan khusus untuk marketing, website, SEO, serta karya ilmiah.
-- **humanizer-indonesia** kuat di sisi *menyunting*: alur delapan langkah untuk teks yang terasa kaku, terasa terjemahan, atau terasa buatan model, lengkap dengan katalog tell AI, uji kalke, preset suara, dan audit hasil Gemini/ChatGPT.
+## What it does
 
-Di atas keduanya ada satu berkas pemandu ([SKILL.md](SKILL.md)) yang memilih jalur kerja dari permintaanmu, lalu memutuskan aturan mana yang menang ketika kedua sumber berbeda pendapat.
+naturalnihbro combines two Indonesian writing skills that cover different halves of the job:
 
-## Empat jalur kerja
+- **[bahasa-skills](https://github.com/alvinindra/bahasa-skills)** handles *writing*. It provides anti AI-slop rules, standard word forms, EYD V spelling, five formality registers, and category rules for marketing, websites and UX copy, SEO, and academic writing.
+- **[humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia)** handles *rewriting*. It provides an 8-step workflow for text that sounds stiff, translated, or model-generated, with a catalog of Indonesian AI tells, calque checks, author voice presets, and an audit procedure for text already edited by Gemini or ChatGPT.
 
-| Jalur | Kapan dipakai | Hasil yang kamu terima |
+A router file ([SKILL.md](SKILL.md)) sits on top. It picks a workflow from the request, maps registers between the two sources, and settles the eight places where their rules disagree.
+
+## Four workflows
+
+| Workflow | Use it when | What you get back |
 |---|---|---|
-| **A. Tulis** | Bikin teks baru: caption, artikel, email, landing page, abstrak | Naskah jadi, plus catatan asumsi kalau ada |
-| **B. Cek** | Periksa ejaan, kata baku, frasa slop, atau suntingan ringan | Laporan temuan per kalimat |
-| **C. Humanize** | Tulis ulang teks jadi yang kaku, terasa AI, atau terasa terjemahan | Draf revisi, temuan audit, daftar keputusan diksi, tabel metrik sebelum dan sesudah, poin konfirmasi |
-| **D. Audit** | Teks sudah disunting model lain dan perlu dicek kerusakannya | Tabel perbandingan versi lama dan baru, lalu pertanyaan untuk keputusan yang jadi wewenangmu |
+| **A. Write** | You need new text: a caption, article, email, landing page, abstract | The finished text, plus any assumptions |
+| **B. Check** | You want spelling, standard words, and slop phrases flagged, or a light edit | A findings report, sentence by sentence |
+| **C. Humanize** | Existing text reads stiff, machine-made, or translated from English | Revised draft, audit findings, word-choice decisions, before/after metrics, items for you to confirm |
+| **D. Audit** | Another model already edited the text and you want to know what it broke | Old vs new comparison, then questions on the decisions that are yours to make |
 
-Kategori ditentukan dari tempat teks akan tayang. Artikel tentang produk tetap diperlakukan sebagai artikel SEO, dan caption tentang hasil riset tetap caption.
+The category comes from where the text will be published, not from its topic. An article about a product is still an SEO article, and a caption about a research result is still a caption.
 
-## Pemasangan
+## Installation
 
-**Claude Code (Windows).** Clone langsung ke folder skill pengguna:
+### Option 1: skills CLI (any supported agent)
+
+The [`skills` CLI](https://github.com/vercel-labs/skills) detects the agents on your machine and installs into the right folder:
+
+```bash
+npx skills add rdfariz/naturalnihbro
+```
+
+When it lists the skills it found, pick **naturalnihbro** only. The other entries are the sub-skills inside `skills/`, and the router already loads them.
+
+### Option 2: clone into your agent's skills folder
+
+Clone the whole repository so the folder is named `naturalnihbro`:
+
+```bash
+git clone https://github.com/rdfariz/naturalnihbro <skills-folder>/naturalnihbro
+```
+
+Common skills folders (user-level, so the skill works in every project):
+
+| Agent | Folder |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| OpenAI Codex | `~/.codex/skills/` or `~/.agents/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` |
+| Cursor | `~/.cursor/skills/` |
+| OpenCode | `~/.config/opencode/skills/` |
+
+For a single project, use the same folder name inside the project instead (for example `.claude/skills/` or `.agents/skills/`). Folder names change between agent releases, so check your agent's documentation if the skill does not show up. Restart the agent or open a new session after installing.
+
+On Windows, replace `~` with `$env:USERPROFILE` in PowerShell, for example:
 
 ```powershell
 git clone https://github.com/rdfariz/naturalnihbro "$env:USERPROFILE\.claude\skills\naturalnihbro"
 ```
 
-**Claude Code (macOS/Linux).**
+### Option 3: agents without skills support
 
-```bash
-git clone https://github.com/rdfariz/naturalnihbro ~/.claude/skills/naturalnihbro
+Clone the repository anywhere and add one line to your agent's instruction file (`AGENTS.md`, `GEMINI.md`, `.cursorrules`, a system prompt, and so on):
+
+```
+For any task that writes, edits, or reviews Indonesian text, read and follow <path>/naturalnihbro/SKILL.md.
 ```
 
-Buka sesi baru supaya skill terbaca.
+This repository also ships an [AGENTS.md](AGENTS.md) with that instruction, so agents that read `AGENTS.md` pick it up when the repo sits in their workspace.
 
-**Claude.ai (web, desktop, mobile).** Kompres folder `naturalnihbro` menjadi ZIP dengan folder itu di akar arsip, lalu unggah di bagian Skills pada pengaturan Claude.
+### Claude.ai and other chat apps
 
-Skrip pemeriksa butuh Python 3 tanpa pustaka tambahan.
+Zip the `naturalnihbro` folder (with the folder itself at the root of the archive) and upload it in the Skills section of the app's settings. For chat apps without skill uploads, such as the ChatGPT or Gemini web apps, humanizer-indonesia ships a [portable version](https://github.com/adhiprib/humanizer-indonesia/tree/main/portable) you can paste as custom instructions.
 
-## Cara pakai
+## Usage
 
-Skill ini aktif sendiri setiap kali tugasnya menyangkut teks bahasa Indonesia. Kamu juga bisa memanggilnya langsung:
+The skill activates on its own whenever the task involves Indonesian text. You can also call it by name. In agents without slash commands, just write "naturalnihbro" in the request.
 
 ```
 /naturalnihbro tulis caption IG untuk kopi susu gula aren, persona teman, 3 varian
@@ -55,75 +92,77 @@ Skill ini aktif sendiri setiap kali tugasnya menyangkut teks bahasa Indonesia. K
 /naturalnihbro audit bab3-gemini.md, versi lamanya bab3.md
 ```
 
-Perintah lama dari sumbernya, seperti `/humanizer-id`, tetap dikenali.
+The original `/humanizer-id` trigger still works.
 
-## Skrip pemeriksa
+## Checker scripts
 
-Dua skrip ini cuma membaca berkas yang kamu sebut. Tidak ada akses jaringan, dan tidak ada berkas yang ditulis.
+Both scripts need Python 3 and nothing else. They only read the file you pass in: no network access, and no files are written. Agents that cannot run shell commands skip them and scan by hand instead.
 
-```powershell
-python skills\bahasa-inti\scripts\periksa.py --ragam konsultatif draf.md
+```bash
+python skills/bahasa-inti/scripts/periksa.py --ragam konsultatif draft.md
 ```
 
-`periksa.py` menandai kata tidak baku, frasa slop, tanda pisah, salah tulis *di-*/*di*, kapital judul, dan panjang judul SEO (`--seo`). Ragam yang tersedia: `beku`, `resmi`, `konsultatif`, `santai`, `akrab`.
+`periksa.py` flags non-standard spellings, slop phrases, dashes used as style punctuation, *di-*/*di* errors, title capitalization, and SEO title length (`--seo`). Registers: `beku`, `resmi`, `konsultatif`, `santai`, `akrab`.
 
-```powershell
-python skills\humanizer-indonesia\scripts\metrik.py draf.md --preset semiformal
+```bash
+python skills/humanizer-indonesia/scripts/metrik.py draft.md --preset semiformal
 ```
 
-`metrik.py` mengukur ritme kalimat, nominalisasi, konektor, kepadatan kata pemadat, daftar tiga butir, dan penyangkalan antisipatif. Presetnya `akademik`, `ajar`, dan `semiformal`. Ambangnya dikalibrasi dari tulisan penulis humanizer-indonesia, jadi untuk tulisanmu sendiri angkanya petunjuk arah, bukan vonis.
+`metrik.py` measures sentence rhythm, nominalization, connectors, filler-word density, three-item lists, and pre-emptive denials ("ini bukan berarti..."). Presets: `akademik`, `ajar`, `semiformal`. Its thresholds were calibrated on one author's corpus (the humanizer-indonesia author), so read the numbers as direction, not a verdict.
 
-Nol temuan dari kedua skrip belum berarti tulisannya bagus. Kalke dan kalimat yang bisa ditempel di topik apa pun hanya ketahuan saat dibaca.
+A clean result from both scripts does not mean the text is good. Calques and sentences that could fit any topic only show up when someone reads the text.
 
-## Pakai suaramu sendiri
+## Use your own voice
 
-Jalur humanize paling bagus hasilnya kalau ada contoh tulisanmu. Ada dua cara:
+Humanizing works best when the agent has samples of your writing:
 
-1. Lampirkan dua atau tiga tulisanmu di percakapan, lalu minta disunting mengikuti gaya itu.
-2. Buat preset permanen: salin `skills/humanizer-indonesia/references/voice-template-id.md` menjadi `voice-<namamu>-id.md`, lalu isi dari korpus tulisanmu. Skill otomatis memakai preset `voice-*.md` selain milik penulis asli.
+1. Attach two or three pieces you wrote and ask for edits in that style.
+2. Or build a permanent preset: copy `skills/humanizer-indonesia/references/voice-template-id.md` to `voice-<yourname>-id.md` and fill it in from your own writing. The skill uses any `voice-*.md` preset other than the original author's.
 
-Tanpa contoh tulisan, skill memakai suara netral sesuai register dan memberi tahu bahwa kalibrasi suara tidak dilakukan.
+Without samples, the skill uses a neutral voice for the register and says that no voice calibration was done.
 
-## Batasan
+## Limits
 
-- Hasil humanize adalah **draf untuk kamu sunting**, bukan teks jadi. Pengukuran di humanizer-indonesia menunjukkan bahwa suntingan tangan penulis tetap yang paling mengubah hasil.
-- Skill ini tidak dibuat untuk mengakali GPTZero, Turnitin, atau detektor AI lain. Kalau kampus, jurnal, atau kantormu mewajibkan pengungkapan pemakaian AI, ungkapkan.
-- Teks berbahasa Inggris, paten, kontrak, peraturan, kutipan langsung, dan instrumen penelitian tervalidasi tidak ditulis ulang.
-- Angka, sitasi, dan klaim tidak diubah diam-diam. Yang meragukan masuk daftar poin konfirmasi.
+- Humanized output is a **draft for you to edit**, not finished text. The measurements recorded in humanizer-indonesia show that the author's own hand edits move the result more than any automated pass.
+- This is not a tool for beating GPTZero, Turnitin, or other AI detectors. If your school, journal, or employer requires you to disclose AI use, disclose it.
+- English text, patents, contracts, regulations, direct quotes, and validated research instruments are not rewritten.
+- Numbers, citations, and claims are never changed silently. Anything doubtful goes on the list of items for you to confirm.
 
-## Struktur folder
+## Repository layout
 
 ```
 naturalnihbro/
-├── SKILL.md                     pemandu jalur dan aturan penengah
+├── SKILL.md                     router: workflow choice and conflict rules
+├── AGENTS.md                    pointer for agents that read AGENTS.md
 ├── README.md
-├── lisensi/                     lisensi MIT kedua proyek sumber
+├── LICENSE
+├── lisensi/                     original MIT licenses of both source projects
 └── skills/
-    ├── bahasa-inti/             fondasi: larangan, kaidah, EYD V, periksa.py
-    ├── bahasa-marketing/        caption, iklan, email promosi, media sosial
-    ├── bahasa-website/          landing page, microcopy, UX writing
-    ├── bahasa-seo/              artikel SEO, kata kunci, title dan meta
-    ├── bahasa-peneliti/         skripsi, jurnal, abstrak, sitasi
-    └── humanizer-indonesia/     alur humanize 8 langkah, katalog tell AI, preset suara, metrik.py
+    ├── bahasa-inti/             core rules, EYD V, standard words, periksa.py
+    ├── bahasa-marketing/        captions, ads, promo email, social media
+    ├── bahasa-website/          landing pages, microcopy, UX writing
+    ├── bahasa-seo/              SEO articles, keywords, titles and meta
+    ├── bahasa-peneliti/         theses, journals, abstracts, citations
+    └── humanizer-indonesia/     8-step humanizing workflow, AI-tell catalog, voice presets, metrik.py
 ```
 
-## Referensi dan kredit
+## Credits and references
 
-naturalnihbro tidak akan ada tanpa dua proyek ini. Isi folder `skills/` disalin dari keduanya tanpa diubah, dan semua kredit aturan, katalog, serta skrip milik penulis aslinya.
+naturalnihbro is built on two open-source projects. Everything under `skills/` is copied from them without changes, and credit for those rules, catalogs, and scripts belongs to their authors.
 
-| Proyek | Penulis | Versi yang dipakai | Lisensi |
+| Project | Author | Version used | License |
 |---|---|---|---|
-| [alvinindra/bahasa-skills](https://github.com/alvinindra/bahasa-skills) | Alvin Indra | 1.4.1, commit `3db6504` (22 November 2026) | MIT |
-| [adhiprib/humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) | Pribadi Mumpuni Adhi | 1.7.2, commit `05231b5` (18 November 2026) | MIT |
+| [alvinindra/bahasa-skills](https://github.com/alvinindra/bahasa-skills) | Alvin Indra | 1.4.1, commit `3db6504` (Nov 22, 2026) | MIT |
+| [adhiprib/humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) | Pribadi Mumpuni Adhi | 1.7.2, commit `05231b5` (Nov 18, 2026) | MIT |
 
-Yang diambil dari **bahasa-skills**: seluruh isi `skills/` (bahasa-inti, bahasa-marketing, bahasa-website, bahasa-seo, bahasa-peneliti) beserta `periksa.py`. Riset pendukung, contoh keluaran, dan daftar sumbernya (kerangka ragam Ivan Lanin, kajian *excess vocabulary*, kerangka Antislop, dan lainnya) ada di folder `sumber/` dan `penelitian/` repo aslinya.
+From **bahasa-skills**: all five skills (bahasa-inti, bahasa-marketing, bahasa-website, bahasa-seo, bahasa-peneliti) and `periksa.py`. The research behind it, sample outputs, and its sources (Ivan Lanin's register framework, the *excess vocabulary* study, the Antislop framework, and others) are in the `sumber/` and `penelitian/` folders of the original repo.
 
-Yang diambil dari **humanizer-indonesia**: `SKILL.md`, katalog `id-ai-tells.md`, preset suara `voice-prib-id.md` dan kerangkanya, serta `metrik.py`. Riwayat pengukuran detektor dan versi portabel untuk ChatGPT/Gemini ada di repo aslinya.
+From **humanizer-indonesia**: its `SKILL.md`, the `id-ai-tells.md` catalog, the `voice-prib-id.md` voice preset and its template, and `metrik.py`. The detector measurement history and the portable version for ChatGPT and Gemini are in the original repo.
 
-Yang ditambahkan naturalnihbro: berkas pemandu `SKILL.md` (pemilihan jalur, pemetaan register ke ragam, delapan keputusan untuk aturan yang bentrok, aturan pemakaian kedua skrip) dan README ini.
+Added by naturalnihbro: the router `SKILL.md` (workflow selection, register mapping, eight rulings on conflicting rules, script usage), `AGENTS.md`, and this README.
 
-Kalau skill ini berguna, beri bintang ke kedua repo sumbernya.
+If you find this useful, star both source repositories.
 
-## Lisensi
+## License
 
-MIT, lihat [LICENSE](LICENSE). Teks lisensi asli kedua proyek sumber ada di [lisensi/LICENSE-bahasa-skills](lisensi/LICENSE-bahasa-skills) dan [lisensi/LICENSE-humanizer-indonesia](lisensi/LICENSE-humanizer-indonesia).
+MIT, see [LICENSE](LICENSE). The original licenses of both source projects are kept in [lisensi/LICENSE-bahasa-skills](lisensi/LICENSE-bahasa-skills) and [lisensi/LICENSE-humanizer-indonesia](lisensi/LICENSE-humanizer-indonesia).
